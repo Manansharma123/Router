@@ -50,7 +50,24 @@ Same `session_id` = same memory. Different `session_id` = fresh start.
 
 ---
 
+## Dashboard UI
+
+Open **http://localhost:8000** in your browser after starting the server.
+
+- **Left panel** — type a query, set an optional `session_id`, toggle Stream mode, hit Send
+- Each response shows a metadata badge: tier, model, latency, tokens, cost
+- **Right panel** — live stats that auto-refresh every 5 seconds:
+  - Total requests
+  - Requests per tier (bar chart)
+  - Cost per tier table
+  - Estimated savings vs always using Tier 3
+
+> In Stream mode, responses type out word by word. Cost tracking is disabled for streams since the Groq streaming API does not return token counts. Uncheck Stream for accurate cost data.
+
+---
+
 ## API Endpoints
+
 
 ### POST /chat
 ```json

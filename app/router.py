@@ -160,6 +160,7 @@ def dispatch_stream(
         client = Groq(api_key=config.groq_api_key)
 
     model = config.tiers[tier].model
+    full_response = ""
 
     try:
         stream = client.chat.completions.create(
@@ -170,11 +171,17 @@ def dispatch_stream(
         for chunk in stream:
             delta = chunk.choices[0].delta.content
             if delta:
+                full_response += delta
                 yield delta
     except Exception:
         next_tier = min(tier + 1, 3)
         if next_tier != tier:
             result = dispatch(query, next_tier, client, _fallback_used=True)
+            full_response = result.response
             yield result.response
         else:
             raise
+    finally:
+        # Streaming doesn't return token counts — record tier hit with cost=0
+        stats_store.record(tier, 0.0)
+
