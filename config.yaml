@@ -1,0 +1,21 @@
+tiers:
+  1:
+    label: fast
+    model: llama-3.1-8b-instant
+    provider: groq
+  2:
+    label: balanced
+    model: meta-llama/llama-4-scout-17b-16e-instruct
+    provider: groq
+  3:
+    label: advanced
+    model: llama-3.3-70b-versatile
+    provider: groq
+
+classifier:
+  confidence_threshold: 0.7   # Bump up tier if confidence is below this
+  classifier_model: llama-3.1-8b-instant
+
+fallback:
+  strategy: tier_up            # On error, retry with next tier up
+  max_retries: 2
